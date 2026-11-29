@@ -22,7 +22,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        if (in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+        if (in_array(DB::getDriverName(), ['mysql', 'mariadb', 'pgsql'], true)) {
             DB::statement('ALTER TABLE projects ADD CONSTRAINT chk_projects_budget CHECK (budget_max >= budget_min)');
         }
     }
